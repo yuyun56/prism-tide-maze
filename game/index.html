@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISM TIDE — The Chromatic Labyrinth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>PRISM&nbsp;TIDE</h1>
+        <p>The Chromatic Labyrinth</p>
+      </div>
+    </div>
+    <div class="chip" id="chip-depth"><span class="chip-label">DEPTH</span><strong id="hud-depth">1 / 5</strong></div>
+    <div class="chip"><span class="chip-label">TIME</span><strong id="hud-time">0:00.0</strong><small id="hud-par">par 0:45</small></div>
+    <div class="chip"><span class="chip-label">STEPS</span><strong id="hud-steps">0</strong></div>
+    <div class="chip"><span class="chip-label">HEARTS</span><strong id="hud-hearts">♥♥♥</strong></div>
+    <div class="chip"><span class="chip-label">KEYS</span><strong id="hud-keys">🗝 0</strong></div>
+    <div class="chip"><span class="chip-label">SHARDS</span><strong id="hud-shards">◆ 0/8</strong></div>
+    <div class="chip"><span class="chip-label">SCORE</span><strong id="hud-score">0</strong></div>
+    <div id="hud-buttons">
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚</button>
+      <button id="btn-restart" type="button" title="Restart depth (R)">↻</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">♪</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="920" height="698"></canvas>
+      <div id="banner" class="hidden">
+        <div id="banner-card">
+          <p id="banner-kicker">PRISM TIDE</p>
+          <h2 id="banner-title">The Chromatic Labyrinth</h2>
+          <p id="banner-text"></p>
+          <div id="banner-stats"></div>
+          <button id="banner-button" type="button">Enter the labyrinth</button>
+          <p id="banner-hint">WASD / arrows to move · click or swipe to step</p>
+        </div>
+      </div>
+      <div id="toast" class="hidden"></div>
+    </section>
+
+    <aside id="side">
+      <div class="panel" id="map-panel">
+        <div class="panel-head"><span>CHART OF THE TIDE</span><span id="map-percent">0% charted</span></div>
+        <canvas id="minimap" width="288" height="216"></canvas>
+        <div id="map-legend">
+          <span><i class="dot dot-you"></i>you</span>
+          <span><i class="dot dot-exit"></i>golden exit</span>
+          <span><i class="dot dot-key"></i>key</span>
+          <span><i class="dot dot-danger"></i>sentinel</span>
+        </div>
+      </div>
+
+      <div class="panel" id="tool-panel">
+        <div class="panel-head"><span>PRISM TOOLS</span></div>
+        <div class="tool-row">
+          <div class="tool" id="tool-dash">
+            <strong>⇢ DASH</strong><small>Shift / Space</small>
+            <div class="meter"><div id="dash-meter"></div></div>
+          </div>
+          <div class="tool" id="tool-pulse">
+            <strong>◎ REVEAL PULSE</strong><small>E — chart nearby halls</small>
+            <div id="pulse-pips">●●●</div>
+          </div>
+        </div>
+        <p id="objective">Find a key, open the barred gate, and reach the golden exit.</p>
+      </div>
+
+      <div class="panel" id="help-panel">
+        <div class="panel-head"><span>HOW TO PLAY</span></div>
+        <ul>
+          <li><b>Move</b> WASD / arrows, click a direction, or swipe.</li>
+          <li><b>Sentinels</b> patrol the halls — caught means −1 ♥ and back to your checkpoint.</li>
+          <li><b>Shards ◆</b> raise your score. Beat par time for a bonus.</li>
+          <li><b>P</b> pause · <b>R</b> restart depth · <b>M</b> mute.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
